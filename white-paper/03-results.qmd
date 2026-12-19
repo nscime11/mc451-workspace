@@ -1,0 +1,74 @@
+# Results
+
+```{r}
+#| label: setup
+#| include: false
+source("analysis.R")
+```
+
+## Descriptive statistics
+
+The spreadsheet contained `r m$n` observations from `r m$movies` movies associated with `r m$chars` characters. Each movie had `r m$per_movie` monthly observations and each character had `r m$char_n`. Each relative month from `r m$rel_min` through `r m$rel_max` was represented. The source log identified `r m$available` usable charts and all rows were labeled unit rankings.
+
+The Rotten Tomatoes scores in the film sample ranged from `r m$score_min`% to `r m$score_max`%. The average critic score across the movies was `r m$score_mean`%, with a standard deviation of `r m$score_sd` percentage points and a median of `r m$score_med`%. These are summaries of the film scores rather than the repeated score for every monthly observation. The sample includes lower and higher critic scores, although most of the movies received favorable scores.
+
+Of the `r m$n` observations, `r m$ranked` had a recorded qualifying title and rank. The remaining `r m$none` had no qualifying issue in the top 300, all belonging to Superman. There were `r m$title_n` distinct qualifying titles after treating capitalization differences as the same title. The issue number identifies the selected comic; an average issue number is not a meaningful sales measure. Chart month, release date, and relative month are timing fields, and the URL identifies the monthly chart. Notes were recorded for `r m$note_n` observations, each documenting no qualifying issue.
+
+The top-10 indicator was Yes in `r m$t10` observations and No in `r m$t10_no`, or `r m$t10_pct`% Yes. The top-100 indicator was Yes in `r m$t100` and No in `r m$t100_no` observations, or `r m$t100_pct`% Yes. Aside from the no-appearance months, `r m$rank_outside` recorded rank fell outside the top 100. The mean recorded rank was `r m$ranks_mean`, the median `r m$ranks_median`, and the standard deviation `r m$ranks_sd`. Recorded ranks ranged from `r m$ranks_min` to `r m$ranks_max`. These calculations exclude missing ranks.
+
+@tbl-movies shows the counts of top-10 and top-100 appearances, Tomatometer score, and mean best chart rank. *The Dark Knight Rises* had a top-10 appearance in every month, while *Captain America: The Winter Soldier* had none despite having a qualifying top-100 title every month. *Iron Man* and *The Dark Knight* had the same critic score but different top-10 counts.
+
+```{r}
+#| label: tbl-movies
+#| tbl-cap: "Movie-level chart performance and Tomatometer scores. Top-10 and top-100 counts are out of the observed months. Mean rank excludes missing ranks; lower is better."
+tab <- data.frame(Movie=film$short,`RT (%)`=film$score,`Top 10`=paste0(film$top10,"/",film$n),`Top 100`=paste0(film$top100,"/",film$n),`Ranked n`=film$rank_n,`Mean rank`=sprintf("%.2f",film$mean_rank),check.names=FALSE)
+knitr::kable(tab,align=c("l","r","r","r","r","r"))
+```
+
+Batman had `r m$bat10` top-10 movie-months, Superman `r m$sup10`, Captain America `r m$cap10`, and Iron Man `r m$iron10`. All characters had the same number of monthly observations. Superman's mean ranks use fewer months because of the no-appearance entries.
+
+## Timing around movie releases
+
+@fig-timing displays the percentage of movies with a top-10 chart appearance at each month relative to release. In the months before film release, there were `r m$pre10` Yes observations out of `r m$pre_n` (`r m$pre_pct`%). In the release month, `r m$rel10` out of `r m$rel_n` movies had a top-10 appearance (`r m$rel_pct`%). In the six months after release, there were `r m$post10` Yes observations out of `r m$post_n` (`r m$post_pct`%). All movies had a qualifying comic in the top 100 in the release month. For the periods before and after, the top-100 counts were `r m$pre100` and `r m$post100`, respectively.
+
+```{r}
+#| label: fig-timing
+#| fig-cap: "Share of sampled films with a top-10 chart appearance at each relative month."
+#| fig-alt: "Thirteen bars, one for each month from six months before release to six months after release. Release month has the tallest bar."
+#| fig-width: 7
+#| fig-height: 4
+par(mar=c(4.8,5,1,1),las=1,cex.axis=.9)
+monthly <- tapply(as.numeric(d$top10), d$relative, mean)*100
+bp <- barplot(monthly, col=ifelse(as.numeric(names(monthly))==0,"#163e6b","#839bb0"), border=NA, ylim=c(0,100), ylab="Movies with top-10 appearance (%)", xlab="Months relative to release (0 = release month)")
+```
+
+Among ranked observations, the mean best rank was `r m$pre_rank` before release, `r m$rel_rank` in release month, and `r m$post_rank` after release. The release-month issues for *Man of Steel*, *Captain America: The First Avenger*, and *Iron Man* were *Superman Unchained* #1, *Captain America* #1, and *Invincible Iron Man* #1, respectively. These are descriptions of recorded chart entries, not reasons people bought them.
+
+## Correlation results
+
+@fig-correlation compares the critic score of each movie with the proportion of its months that contained a qualifying top-10 issue. The points show differences both between films associated with different characters and between films associated with the same character.
+
+```{r}
+#| label: fig-correlation
+#| fig-cap: "Film-level critic scores and percentages of top-10 chart months. The dashed line is the fitted linear trend."
+#| fig-alt: "Eight points show each film's Tomatometer score and share of months with a top-10 issue. The fitted line rises slightly; the individual points vary widely."
+#| fig-width: 7
+#| fig-height: 4.6
+par(mar=c(4.8,5.0,1.2,1.2),las=1)
+cols <- setNames(c("#163e6b","#b34a48","#318476","#815b9c"),c("Batman","Superman","Captain America","Iron Man"))
+plot(film$score,film$p10, xlim=c(51,105),ylim=c(-12,110), ylab="Months with top-10 appearance (%)",xlab="Rotten Tomatoes Tomatometer score (%)",pch=19,col=cols[film$character],cex=1.25,yaxt="n")
+axis(2,at=seq(0,100,25),las=1)
+abline(lm(p10~score,data=film),col="#777777",lty=2)
+points(film$score,film$p10,pch=19,col=cols[film$character],cex=1.25)
+text(film$score,film$p10,labels=film$short,pos=c(2,2,4,4,3,1,4,1),cex=.72,offset=.45)
+```
+
+A two-sided Pearson correlation found a weak positive relationship between the Rotten Tomatoes critic score and the percentage of top-10 months, r(`r m$df`) = `r m$r10`, t = `r m$tstat`, p = `r m$p10`, with a 95% confidence interval for r of [`r m$rlow`, `r m$rhigh`]. The correlation coefficient itself is the effect size. Two exploratory correlations compared critic score with the percentage of top-100 months (r = `r m$r100`, p = `r m$p100`) and with the mean best recorded rank (r = `r m$rrank`, p = `r m$prank`). None of these tests met the .05 significance threshold. A positive correlation with numerical rank has the opposite direction from a positive correlation with top-10 appearance because a larger rank number indicates a worse position.
+
+## Qualitative themes from the codebook memo
+
+**Theme 1: Different ways of measuring reception.** Shaw's Marvel and DC rankings (2026a, 2026b) contained films with different critic scores, and McCullough et al. (2025) describe how entertainment quality depends on measurement. These sources informed the choice to use the Tomatometer rather than combining critics' and audience evaluations.
+
+**Theme 2: Movie releases do not have a uniform relationship with sales.** Hionis and Ki (2019) found little evidence of a consistent long-term effect in their movie-release analysis. Cody (2021) did not observe a uniform increase after Marvel films. Buoye et al. (2020) found a relationship between film customer experience and comic sales that was not simply linear. These examples informed the choice to examine individual films and the timing of chart performance around release.
+
+**Theme 3: The type and coverage of sales records matter.** Hionis and Ki (2019) describe distributor data, publishing events, and the timing of retailer orders. The IBISWorld report (Petridis, 2026) and Warner Bros. Discovery report (Quaintel Research, 2026) give industry and company context, not the required monthly character-specific data. These examples informed the decision to use comparable chart ranks, define eligible titles, retain source links, and separate missing charts from no appearances. These themes come from the earlier codebook memo, not interviews with readers.

@@ -1,0 +1,19 @@
+Variable / Rule,Definition / Instructions
+Unit of analysis,"One row in Coded Data represents one movie-month. There are 13 months per movie: six months before release, release month, and six months after release."
+Sample,"Eight movies: two each for Batman, Superman, Captain America, and Iron Man. This creates 104 potential movie-month observations before accounting for unavailable charts."
+Character,The superhero associated with the movie.
+Movie,The movie associated with the 13-month observation window.
+Movie Release Date,The movie's theatrical release date.
+Chart Month,The calendar month of the Comichron chart being examined. Enter the first day of the month in Excel.
+Relative Month,Months from the movie's release month: -6 through -1 are before release; 0 is release month; +1 through +6 are after release.
+Qualifying Comic Title,"Only count a comic title that explicitly contains the character's name: Batman, Superman, Captain America, or Iron Man. Do not count a title merely because the character appears in the story."
+Detective Comics,Do not count Detective Comics under the current strict title rule because the word Batman does not appear in the title.
+Highest Chart Rank,"If multiple qualifying issues appear in the same month's chart, enter the best (smallest numerical) rank in Coded Data. "
+Top 10 (Yes/No),"Yes if at least one qualifying title ranks 1–10 in an available, applicable chart; No if the chart is available and no qualifying title ranks in the Top 10. Leave blank if chart data is unavailable or not comparable."
+Top 100 (Yes/No),"Yes if at least one qualifying title ranks 1–100 in an available, applicable chart; No if the chart is available and no qualifying title ranks in the Top 100. Leave blank if chart data is unavailable or not comparable."
+N/A / unavailable chart,"If no usable chart exists for a month, enter N/A for comic title, issue, rank, and chart metric as appropriate; leave Top 10 and Top 100 blank. Explain the reason in Notes and record it in Source Log. Do not code unavailable data as No."
+No qualifying title,"If an applicable chart is available but no qualifying title appears in the Top 300, enter None for title, N/A for issue and rank, and No for both Top 10 and Top 100."
+Chart comparability,"Do not assume a chart is usable simply because it exists. Check which publishers and ranking metric it covers. If it excludes a relevant publisher or uses a non-comparable metric, mark it unavailable for this study."
+Chart Type / Metric,"Record the chart's ranking basis (for example, units or dollars) and any relevant coverage information. Do not silently combine different metrics."
+Source URL,"Paste the direct URL for the monthly chart used. If the chart is unavailable, include any relevant page explaining its absence or coverage limitation when possible."
+Important limitation,Comichron chart rankings are not the same as verified consumer purchases. Describe the measure accurately as chart appearances/rankings based on the source's reported sales data.

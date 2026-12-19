@@ -1,0 +1,11 @@
+# Abstract {.unnumbered}
+
+```{r}
+#| label: setup
+#| include: false
+source("analysis.R")
+```
+
+Comic book movies have become a major part of pop culture, but the success of these movies doesn't necessarily translate to the comic books that inspired them. This study examines whether higher Rotten Tomatoes critic scores are associated with stronger monthly chart performance for print comic books featuring Batman, Superman, Captain America, and Iron Man. The final sample consists of `r m$movies` movies and `r m$n` movie-month observations from Comichron, covering six months before each theatrical release, the release month, and six months after release. The highest-ranked issue with the character's name in its title was used to determine if a matching comic appeared in the top 10 or top 100. A movie-level Pearson correlation compared critic scores with the proportion of months with a top-10 appearance. The relationship was weak and positive (r = `r m$r10`, p = `r m$p10`), and the results did not provide statistically significant support for the hypothesis. Batman had more top-10 appearances than any of the other characters in the sample. A higher percentage of movies had a matching top-10 comic in their release month than across the months before or after. These results suggest that critical reception alone is not enough to explain comic book chart performance. They also highlight the need to consider character popularity, publishing decisions, and the limitations of distribution data.
+
+References follow APA style (7th edition).

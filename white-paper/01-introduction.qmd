@@ -1,0 +1,31 @@
+# Introduction
+
+A lot of people probably know who Batman, Superman, Captain America, and Iron Man are even if they have never picked up a comic book. Movies have given these characters a way to reach a much larger audience. Someone might see an Iron Man movie, enjoy it, and want to learn more about the character by picking up an Iron Man comic. While this sounds reasonable, it is not something that can simply be assumed to happen every time a superhero movie is released.
+
+The purpose of this study is to examine the relationship between how well comic book movies are received by critics and how well comics featuring those characters perform around the releases of those movies. Originally, the project was going to compare the number of physical comic books sold for each character. Finding comparable sales figures proved difficult, so the final study focuses on monthly chart position. Although a high ranking is not the same as a specific number of copies sold, it provides a way to compare a comic with other issues sold at the same time.
+
+## Why movie reception might matter
+
+Part of what makes this topic interesting is that both the movie and the comic book feature the same intellectual property. A Batman movie might tell a different story from the Batman comic available at a store, but they feature the same character. Buoye et al. (2020) examine how experiences with an intellectual property in one entertainment medium may affect performance in another. This provides a theoretical reason to expect a relationship between movies and comics.
+
+A well-received movie may make someone more interested in the characters and stories that inspired it. However, liking a movie doesn't mean that someone will automatically become a comic book reader. They might not know where to start reading, or they might be more interested in the actor's portrayal than the comic book version of the character. This is why the relationship is worth studying instead of assuming that one medium benefits from the other.
+
+Rotten Tomatoes provides a consistent measure of critical reception. The Tomatometer reflects the percentage of critic reviews classified as positive, rather than the average grade given by critics or the audience score (Rotten Tomatoes, n.d.). Business Insider's Marvel and DC rankings helped establish the variation in the scores (Shaw, 2026a, 2026b). McCullough et al. (2025) also discuss how judgments of entertainment quality depend on what is being measured. For this study, the critic score is one measure of reception, not an objective measure of quality.
+
+## What previous research has found
+
+Hionis and Ki (2019) examine the economics of the American comic book market, including effects of comic book movies and special publishing events. They found little overall evidence that the growth of comic book movies produced a lasting increase in comic book sales, although some individual releases were associated with temporary changes.
+
+Cody (2021) examined Marvel comic book sales around movie releases and did not observe a consistent increase following those releases. This industry-oriented analysis is particularly relevant because Captain America and Iron Man are Marvel characters included in the project, although it is not a peer-reviewed journal article.
+
+Buoye et al. (2020) study the association between evaluations of comic book films and related comic book sales. Their findings suggest that the relationship isn't necessarily linear: very favorable customer experiences were associated with greater incremental sales, but the very highest ratings did not always produce the largest increase. Their research uses customer experience ratings rather than the Tomatometer, but raises a similar question about reception carrying over to another medium.
+
+The IBISWorld report on comic book publishing provides information about the publishing industry (Petridis, 2026), and the Warner Bros. Discovery report provides broader business context for a company associated with DC entertainment (Quaintel Research, 2026). Neither supplies the monthly character-specific rankings needed here, which is why Comichron is the main source for the final chart data.
+
+## Research question and hypothesis
+
+The research question is: Are higher Rotten Tomatoes critic scores for movies featuring Batman, Superman, Captain America, and Iron Man associated with stronger chart performance for comic books featuring the same character around the movies' theatrical releases?
+
+The hypothesis (H1) is that higher Rotten Tomatoes critic scores will be positively associated with stronger comic book chart performance during the period surrounding the movies' releases. In the final study, the main outcome is the percentage of months in which at least one issue with the character's name in its title appeared in the top 10. Top-100 appearances and recorded best rank are additional measures.
+
+The hypothesis is based on the idea that favorable movie reception may carry over to related comic books. Even a statistically significant relationship would not establish that a movie caused the chart performance or that new readers were responsible for it.

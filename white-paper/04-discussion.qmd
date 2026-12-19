@@ -1,0 +1,53 @@
+# Discussion
+
+```{r}
+#| label: setup
+#| include: false
+source("analysis.R")
+```
+
+## What the results show
+
+The question was whether higher critic scores were associated with stronger comic book chart performance around movie releases. The hypothesis wasn't supported by statistically significant evidence. The main correlation was positive, which was the expected direction, but the relationship was weak. A high score didn't consistently accompany more top-10 comic appearances.
+
+*The Dark Knight* and *Iron Man* had the same critic score, but Batman had considerably more top-10 appearances. *The Dark Knight Rises* and *Captain America: The Winter Soldier* were both well-reviewed, yet their comic book chart performances differed greatly. Knowing a film's critic score alone is not enough to predict how its related comics will perform.
+
+The size of a relationship is different from statistical significance. The main correlation of `r m$r10` was weak in practical terms, while its p-value of `r m$p10` means the data didn't provide evidence to reject the null hypothesis. This doesn't prove there is no relationship. With only `r m$movies` movies, the estimate is uncertain. The confidence interval includes both negative and positive relationships.
+
+The top-100 correlation was larger than the top-10 correlation, but also not statistically significant. Nearly all observations already contained a qualifying top-100 title, making this measure less able to distinguish films. The positive coefficient for mean numerical rank would indicate worse chart positions as critic scores increase. Comparing the outcomes provides context, not a reason to choose which of the tests appear favorable.
+
+## Timing, character, and the earlier research
+
+A greater proportion of movies had a top-10 qualifying issue in the release month than before or after release. This is consistent with the possibility that movie releases bring attention to characters. However, the descriptive comparison was not a causal test and did not account for other comics released at the same time.
+
+Hionis and Ki (2019) discuss publishing events and other market conditions. The spreadsheet identifies several number-one issues during release months. A new first issue could appeal to readers seeking a starting point, whether or not they watched the movie. We cannot tell whether publishers planned these issues around a film, retailers ordered more because of it, or customers bought them for a different reason.
+
+Batman had the most top-10 appearances in the sample. This raises the question of how much of the pattern reflects regular comic book popularity rather than movie reception. A character with an already strong audience might rank highly regardless of the movie's reception. With only two movie windows per character and no comparison group of non-release periods, the study cannot separate these possibilities.
+
+The results do not necessarily contradict the intellectual property extension idea discussed by Buoye et al. (2020). Movie interest could actually encourage people to explore related comics, but the relationship may be more complicated than a steady increase with more favorable reviews. The study uses professional critic scores instead of customer experience ratings, and ranks instead of sales. It is not a direct replication of that earlier research.
+
+The findings also fit the caution expressed by Hionis and Ki (2019) and Cody (2021) about assuming movie success directly translates to comic book sales. Critical reception is one possible part of the relationship between the two forms of entertainment, not the only factor.
+
+## Limitations
+
+The biggest limitation is the sample size and selection. Although the spreadsheet contains `r m$n` observations, the correlation uses only `r m$movies` film-level scores. Repeating each score across monthly records does not create additional independent film observations. Removing films limits the sample to an earlier period. Results may not apply to newer movies, other characters, or other publishers.
+
+Each character is represented by more than one film, and some windows share charts. Character popularity and market changes may connect observations in ways the simple correlation does not account for. Since the films were purposively selected, the p-values are exploratory under the assumptions of the test and can't justify generalizing to all superhero movies.
+
+A monthly rank reflects how a comic compares with other issues, not how many copies the character sold. An issue could sell more copies but rank lower if other comics performed better. The study records the strongest qualifying issue rather than adding every related title. It cannot estimate total sales increases, revenue, or how many new readers a publisher gained.
+
+The title rule excludes *Detective Comics* and *Action Comics*, even though people interested in Batman and Superman could purchase those issues. The rule is consistent, but does not measure all character-related reading. The top-300 cutoff also means that the actual rank of a qualifying issue outside the chart is unknown. No appearance does not mean no copies were sold.
+
+Rotten Tomatoes does not measure how many people watched a movie or their interest in buying comics. A well reviewed film with a smaller audience might create less attention than a worse reviewed film seen by many more people. Recorded scores may also reflect reviews added after release, so they cannot establish the reception information available at the time of purchase.
+
+The study was completed by a single coder. The pilot showed stability on earlier variables but did not independently test the revised title and rank rules. A second coder could independently examine a subset of monthly charts and code titles, top-10 and top-100 indicators, and ranks. Disagreements could be checked against written rules. Cohen's kappa and percent agreement would be informative for binary codes, while exact agreement and size of discrepancies would help evaluate ranks.
+
+The top-10 relationship is especially vulnerable to coding disagreements because one misidentified rank can change the binary category, and film windows are small. The Superman no-appearance observations also require checking the entire chart. An independent coder would help separate mistakes from ambiguities in the title rule. Internal spreadsheet checks are not a substitute for this.
+
+## Implications and future research
+
+The main takeaway for publishers is that favorable movie reception shouldn't be assumed to determine corresponding comic performance. The release month may be worth examining for promotional activity, but the charts do not reveal why any title reached a particular position. Accessible starting points for new readers, character popularity, and publishing decisions are also worth considering.
+
+A future study could include more movies and compare character performance with typical non-release periods. It could collect comparable monthly unit estimates for all qualifying single issues instead of relying only on the highest-ranked title. Audience scores, box office performance, and documented publishing events could be additional variables. An independent coder and larger sample would improve the reliability and strength of the analysis.
+
+Overall, sharing a character does not guarantee that positive critical reception will be reflected in a comic book's chart position. The results do not rule out movies benefiting the comic book market; they show that this measure of reception in this sample is not enough to demonstrate that relationship.

@@ -1,0 +1,41 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Superhero Movie Reception and Comic Book Chart Performance"
+  author: "Nick Scime"
+  # The PDF is always docs/white-paper.pdf, whatever your title is.
+  output-file: "white-paper"
+  # A button on your site that opens this PDF.
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - 01-introduction.qmd
+    - 02-methods.qmd
+    - 03-results.qmd
+    - 04-discussion.qmd
+    - 05-reflection.qmd
+    - references.qmd
+  appendices:
+    - appendix-codebook.qmd
+
+# Every code chunk runs from your workspace's top folder: the folder whose name is at the top of
+# VS Code's Explorer. That is where R starts when you run a line in VS Code, too. So a line that
+# worked in your worksheet, such as read_rds("data/my_analysis.RDS"), works here unchanged.
+knitr:
+  opts_knit:
+    root.dir: ".."
+
+# The paper shows each chunk's table or figure, not its code or its messages.
+execute:
+  echo: false
+  warning: false
+  message: false
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+  pdf:
+    documentclass: scrreprt

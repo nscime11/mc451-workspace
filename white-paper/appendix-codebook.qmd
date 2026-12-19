@@ -1,0 +1,26 @@
+# Final codebook and source information
+
+```{r}
+#| label: setup
+#| include: false
+source("analysis.R")
+```
+
+This appendix summarizes the workbook's final coding rules. The full codebook and source log are retained in the project data folder.
+
+```{r}
+#| label: final-codebook
+#| results: asis
+cb <- read.csv("data/comic_codebook.csv",check.names=FALSE)
+for (i in seq_len(nrow(cb))) cat("**",cb[i,1],".** ",cb[i,2],"\n\n",sep="")
+```
+
+The film score lookup uses the following Rotten Tomatoes film pages. The film names are the matching keys.
+
+```{r}
+#| label: source-scores
+#| results: asis
+for (i in seq_len(nrow(scores))) cat("- *",scores$movie[i],"*: [",scores$score[i],"%](",scores$score_url[i],")\n",sep="")
+```
+
+The individual Comichron monthly chart links and chart comparability decisions are in the workbook's Source Log and the corresponding CSV file, `data/comic_source_log.csv`. The original coded rows are in `data/comic_chart_data.csv`, and the film score lookup is in `data/film_scores.csv`.

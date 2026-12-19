@@ -1,0 +1,14 @@
+/* Section numbers, chapter links, and table and figure captions in a darker gray than the
+   theme's, so they stay easy to read on the white page. You do not need to edit this file. */
+.header-section-number,
+.chapter-number,
+.nav-page-text,
+.nav-page .chapter-title,
+.breadcrumb .chapter-title,
+.figure-caption,
+.table-caption,
+.quarto-float-caption,
+figcaption,
+caption {
+  color: #495057;
+}

@@ -1,0 +1,57 @@
+# Methods
+
+```{r}
+#| label: setup
+#| include: false
+source("analysis.R")
+```
+
+## Sample and unit of analysis
+
+The population was theatrical movies featuring the selected superheroes and print comic books connected to those characters. The original purposive sampling plan called for three movies per character. Obtaining comparable monthly data for all twelve movies proved difficult, so the final sample was reduced to `r m$movies` movies, two per character. Films were selected based on the availability of a critic score and usable sales rankings, not randomly.
+
+The Batman movies were *The Dark Knight* and *The Dark Knight Rises*. The Superman movies were *Superman Returns* and *Man of Steel*. The Captain America movies were *Captain America: The First Avenger* and *Captain America: The Winter Soldier*. The Iron Man movies were *Iron Man* and *Iron Man 2*. Four proposed films were removed: *The Batman*, *Captain America: Brave New World*, *Superman* (2025), and *Iron Man 3*. The final set does not represent every movie featuring these characters.
+
+Each movie was studied from six months before its release through six months after, including the release month. This window follows the approach that informed the sampling plan, particularly Hionis and Ki (2019). Each spreadsheet row represents one movie-month, not one comic book. For example, a row for Batman in the release month of *The Dark Knight* records the highest-ranked qualifying Batman issue that month.
+
+The completed spreadsheet contained `r m$n` movie-month observations drawn from `r m$charts` distinct calendar-month charts covering `r m$start` through `r m$end`. Some movie windows overlap in calendar time. Different characters can be coded using the same chart, which is not counted as a distinct source for each row. The movie-month is the descriptive unit, while the movie is the unit for the main correlation.
+
+## Sources and measures
+
+Chart information came from Comichron (n.d.), which maintains historical monthly comic book sales charts. The source log records the chart month, availability, ranking metric, URL, and usability. All charts in the final data were marked as usable unit-ranked top-300 charts in the source log. The analysis uses the coded entries as supplied, rather than claiming a separate verification of each original chart. These ranks are based on reported unit sales and are not verified purchases by individual readers or total character-specific copies sold.
+
+The film information includes the title, associated character, and theatrical release date. Each movie was linked to its whole-number Rotten Tomatoes Tomatometer score using its movie page, building on the Business Insider rankings used earlier. Audience scores were not substituted for critic scores. The scores are a snapshot recorded on December 18, 2026, not a claim about the score on release day.
+
+The chart outcome is based on the highest-ranked qualifying comic book. A comic must contain the name Batman, Superman, Captain America, or Iron Man in its title to count. If several eligible issues appear in the same chart, the issue with the smallest numerical rank is entered. The title and issue number are kept to identify the source record.
+
+The top-10 and top-100 indicators are coded Yes or No. A qualifying title ranked in the top 10 is automatically also in the top 100. A title ranked outside the top 100 is No for both measures. The best chart rank is recorded separately.
+
+## How the codebook was developed
+
+The earlier qualitative memo helped identify three issues that needed clear rules: the difference between critics' and audience evaluations, the difference between consumer purchases and distribution or industry figures, and other publishing factors that might affect chart performance.
+
+Originally, the study attempted to use numerical sales figures for each character. The pilot source had unclear units, and the industry-level reports didn't provide monthly character-specific figures. The final codebook uses monthly chart positions instead, a narrower measure that can be applied consistently to the four characters.
+
+Batman is a main character in *Detective Comics*, and Superman is associated with *Action Comics*. Neither series contains the character's name in its title. Including them while applying a name-based rule to the other characters would create an inconsistent standard. These titles were excluded, and a different qualifying Batman issue was selected where appropriate. This makes the rule repeatable, but it excludes some character-related comics.
+
+An unavailable or incompatible chart would be coded missing, not No. If a usable chart existed but no qualifying title appeared in the top 300, the title was recorded as None, the rank and issue were missing, and both indicators were No. This occurred for Superman in the final data. These observations remain in the denominators because the charts were available. They were not assigned an artificial rank or zero sales.
+
+The earlier codebook also had a special-event flag for relaunches and crossovers. The pilot source did not provide enough information to classify those events consistently, and the final workbook does not contain a fully coded event variable. Special events are therefore discussed as a possible alternative explanation rather than an analyzed predictor.
+
+## Pilot coding and stability
+
+The pilot used twenty monthly observations from Hionis and Ki (2019, Table 8), five months for each of four movie-character pairings, from two months before release through two months after. A second pass was completed approximately seventy-two hours later without referring to the original entries.
+
+The reported stability was 20 out of 20 for character, 20 out of 20 for relative month, and 20 out of 20 for the special-event flag (60 out of 60 overall, or 100% raw agreement). Every special-event value was unknown, so this does not demonstrate consistency in identifying different event types.
+
+This is intra-coder stability, not agreement between independent coders. The pilot preceded the final chart-ranking and title-rule revisions. Consequently, the stability result applies to the pilot variables, not to the final chart records. No second recode of the final sample was conducted.
+
+## Data preparation and analysis
+
+The completed Excel workbook supplied the coded data. The data sheet, source log, and codebook were exported as separate CSV files. The film title matched the chart records with the score lookup. Checks confirmed unique movie-months, equal window lengths, matched critic scores, and consistency between the Yes/No indicators and numerical ranks. Missing ranks were not replaced with made-up values.
+
+The descriptive analysis summarizes the chart records by movie, character, and relative month. The top-10 and top-100 percentages divide the number of Yes entries by the available observations. Only recorded ranks are used in average rank calculations.
+
+A Pearson correlation compares each movie's critic score with the percentage of its months with a top-10 appearance, chosen because it represents a particularly high chart position. Top-100 percentages and average recorded ranks are exploratory comparisons. A higher percentage or lower numerical rank indicates better performance. Testing at the movie level avoids treating the repeated critic scores as independent observations.
+
+The test is two-sided with a .05 significance threshold. It is exploratory because the sample was purposive and movies featuring the same character may not be independent. Neither the correlation nor the descriptive release-timing comparison establishes cause and effect.
